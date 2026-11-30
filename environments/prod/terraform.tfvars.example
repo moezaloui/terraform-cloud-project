@@ -1,0 +1,14 @@
+aws_region   = "us-east-1"
+project_name = "cloud5"
+environment  = "prod"
+owner        = "moez"
+
+vpc_cidr          = "10.40.0.0/16"
+instance_type     = "t3.micro"
+min_size          = 2
+max_size          = 4
+db_instance_class = "db.t3.micro"
+
+# Learner Lab : création de rôles IAM interdite, on utilise le profil existant
+create_instance_profile        = false
+existing_instance_profile_name = "LabInstanceProfile"
