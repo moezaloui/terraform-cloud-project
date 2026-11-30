@@ -13,7 +13,7 @@ resource "aws_security_group" "alb" {
 
 resource "aws_security_group" "app" {
   name        = "${local.name_prefix}-app-sg"
-  description = "Instances applicatives : trafic web depuis l'ALB uniquement"
+  description = "Instances applicatives : trafic web depuis l ALB uniquement"
   vpc_id      = var.vpc_id
 
   tags = { Name = "${local.name_prefix}-app-sg" }
