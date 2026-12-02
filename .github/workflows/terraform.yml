@@ -92,13 +92,21 @@ jobs:
         with:
           terraform_version: ${{ env.TF_VERSION }}
           terraform_wrapper: false
-      - uses: aws-actions/configure-aws-credentials@v4
+      - name: Authentification AWS (secrets du dépôt)
+        uses: aws-actions/configure-aws-credentials@v4
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
           aws-region: ${{ env.AWS_REGION }}
-      - run: cp terraform.tfvars.example terraform.tfvars
+      - name: Variables (fichier exemple, sans secret)
+        run: cp terraform.tfvars.example terraform.tfvars
       - run: terraform init -input=false
       - run: terraform plan -input=false -out=tfplan
       - run: terraform apply -input=false tfplan
+      - name: URL de l'application
+        run: |
+          URL=$(terraform output -raw alb_url)
+          echo "URL de l'application : $URL"
+          echo "### URL de l'application" >> "$GITHUB_STEP_SUMMARY"
+          echo "$URL" >> "$GITHUB_STEP_SUMMARY"
